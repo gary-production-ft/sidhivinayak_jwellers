@@ -1,6 +1,6 @@
 export const BRAND_CONFIG = {
-  name: "Sidhivinayak Jwellers",
-  shortName: "Sidhivinayak",
+  name: "Siddhivinayak Jewellers Tupsakhare and Sons",
+  shortName: "Siddhivinayak Jewellers",
   tagline: "Beyond Jewellery. Into Legacy.",
   description:
     "A contemporary fine jewellery maison crafting heirloom gold, diamond, and bridal pieces for discerning patrons.",

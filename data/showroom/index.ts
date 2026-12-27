@@ -1,37 +1,31 @@
 import { ShowroomInfo } from "../types";
 
-/**
- * PLACEHOLDER SHOWROOM CONFIGURATION
- * Replace with verified showroom address, phone, hours, and Google Maps link
- * before production launch.
- */
 export const SHOWROOM_INFO: ShowroomInfo = {
-  brandName: "Sidhivinayak Jwellers",
+  brandName: "Siddhivinayak Jewellers Tupsakhare and Sons",
   tagline: "Private Showroom & Flagship Salon",
-  addressLine1: "[Showroom Street Address Placeholder]",
-  addressLine2: "[Landmark / District Placeholder]",
-  city: "[City]",
-  state: "[State]",
-  postalCode: "[PIN Code]",
+  addressLine1: "Navnath Nagar",
+  addressLine2: "Ghoti Budruk",
+  city: "Ghoti Budruk",
+  state: "Maharashtra",
+  postalCode: "422402",
   country: "India",
   contactNumber: "+91 77965 97011",
   whatsappNumber:
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917796597011",
   email: "concierge@sidhivinayakjwellers.example.com",
   businessHours: [
-    { days: "Monday – Saturday", hours: "11:00 AM – 8:30 PM" },
-    { days: "Sunday", hours: "12:00 PM – 7:00 PM (By Appointment)" },
+    { days: "Monday – Sunday", hours: "9:30 AM – 8:30 PM" },
   ],
-  googleMapsUrl: "https://maps.google.com/?q=India",
+  googleMapsUrl: "https://share.google/bIfCQglH6ou99lIa1",
   storePhotographs: [
     {
       src: "/images/showroom-placeholder-1.svg",
-      alt: "Sidhivinayak Jwellers flagship showroom interior",
+      alt: "Siddhivinayak Jewellers Tupsakhare and Sons flagship showroom interior",
     },
     {
       src: "/images/showroom-placeholder-2.svg",
       alt: "Private bridal consultation lounge",
     },
   ],
-  isPlaceholderConfig: true,
+  isPlaceholderConfig: false,
 };
