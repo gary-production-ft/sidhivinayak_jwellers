@@ -1,0 +1,24 @@
+/* Luxury Showroom Design Tokens — Aathvinayak Jewellers */
+:root {
+  --bg-obsidian: #090A0C;
+  --bg-graphite: #17191C;
+  --bg-surface: #111316;
+  --bg-glass: rgba(23, 25, 28, 0.72);
+
+  --gold-antique: #B99555;
+  --gold-champagne: #E4C98F;
+  --gold-muted: rgba(185, 149, 85, 0.22);
+
+  --text-ivory: #F2EBDD;
+  --text-secondary: #AAA49A;
+  --text-muted: #767168;
+
+  --border-subtle: rgba(242, 235, 221, 0.08);
+  --border-gold: rgba(185, 149, 85, 0.35);
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  --transition-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
