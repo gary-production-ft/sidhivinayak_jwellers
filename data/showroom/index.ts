@@ -14,9 +14,9 @@ export const SHOWROOM_INFO: ShowroomInfo = {
   state: "[State]",
   postalCode: "[PIN Code]",
   country: "India",
-  contactNumber: "+91 98765 43210",
+  contactNumber: "+91 77965 97011",
   whatsappNumber:
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210",
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917796597011",
   email: "concierge@aathvinayakjewellers.example.com",
   businessHours: [
     { days: "Monday – Saturday", hours: "11:00 AM – 8:30 PM" },
