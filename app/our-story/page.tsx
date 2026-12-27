@@ -6,7 +6,7 @@ import { Reveal } from "@/components/animations/Reveal";
 export const metadata = buildPageMetadata({
   title: "Our Story",
   description:
-    "Discover the heritage, values, and architectural vision of Sidhivinnayak Jwellers.",
+    "Discover the heritage, values, and architectural vision of Sidhivinayak Jwellers.",
   path: "/our-story",
 });
 

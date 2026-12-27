@@ -5,7 +5,7 @@ import { Reveal } from "@/components/animations/Reveal";
 export const metadata = buildPageMetadata({
   title: "Craftsmanship",
   description:
-    "Explore the artistry, hand-finishing, and precision behind every creation at Sidhivinnayak Jwellers.",
+    "Explore the artistry, hand-finishing, and precision behind every creation at Sidhivinayak Jwellers.",
   path: "/craftsmanship",
 });
 

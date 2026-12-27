@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&weight=600&size=36&duration=3000&pause=1200&color=E4C98F&center=true&vCenter=true&width=720&lines=Sidhivinnayak+Jewellers;Beyond+Jewellery.+Into+Legacy.;3D+Luxury+Showroom+%C2%B7+WhatsApp-First" alt="Sidhivinnayak Jwellers" />
+  <img src="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&weight=600&size=36&duration=3000&pause=1200&color=E4C98F&center=true&vCenter=true&width=720&lines=Sidhivinayak+Jewellers;Beyond+Jewellery.+Into+Legacy.;3D+Luxury+Showroom+%C2%B7+WhatsApp-First" alt="Sidhivinayak Jwellers" />
 
   <p>
     <img src="https://img.shields.io/badge/Next.js-16_App_Router-090A0C?style=for-the-badge&logo=next.js&logoColor=E4C98F" alt="Next.js" />
