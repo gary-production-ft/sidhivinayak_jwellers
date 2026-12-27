@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
+import { Reveal } from "@/components/animations/Reveal";
 
 export const metadata = buildPageMetadata({
   title: "Craftsmanship",
@@ -45,18 +46,20 @@ export default function CraftsmanshipPage() {
       </p>
 
       <div className="mt-14 grid gap-8 md:grid-cols-3">
-        {STAGES.map((stage) => (
-          <div key={stage.step} className="showroom-glass rounded-sm p-8">
-            <p className="text-xs tracking-[0.26em] text-gold-champagne">
-              {stage.step}
-            </p>
-            <h2 className="font-editorial mt-3 text-2xl text-ivory">
-              {stage.title}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-secondary">
-              {stage.description}
-            </p>
-          </div>
+        {STAGES.map((stage, idx) => (
+          <Reveal key={stage.step} delay={idx * 0.06}>
+            <div className="showroom-glass h-full rounded-sm p-8 transition hover:-translate-y-0.5 hover:border-gold-antique/40">
+              <p className="text-xs tracking-[0.26em] text-gold-champagne">
+                {stage.step}
+              </p>
+              <h2 className="font-editorial mt-3 text-2xl text-ivory">
+                {stage.title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-secondary">
+                {stage.description}
+              </p>
+            </div>
+          </Reveal>
         ))}
       </div>
 

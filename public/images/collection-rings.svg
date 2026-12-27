@@ -1,19 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
   <defs>
-    <radialGradient id="g" cx="50%" cy="42%" r="55%">
-      <stop offset="0%" stop-color="#25211B"/>
-      <stop offset="55%" stop-color="#131518"/>
+    <radialGradient id="g" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#282219"/>
+      <stop offset="52%" stop-color="#121417"/>
       <stop offset="100%" stop-color="#090A0C"/>
     </radialGradient>
     <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E4C98F"/>
+      <stop offset="0%" stop-color="#F2EBDD"/>
+      <stop offset="45%" stop-color="#E4C98F"/>
       <stop offset="100%" stop-color="#B99555"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="900" fill="url(#g)"/>
-  <rect x="36" y="36" width="1128" height="828" fill="none" stroke="rgba(185,149,85,0.22)" stroke-width="1"/>
-  <circle cx="600" cy="390" r="130" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.65"/>
-  <circle cx="600" cy="390" r="92" fill="none" stroke="rgba(228,201,143,0.25)" stroke-width="1"/>
-  <text x="600" y="610" text-anchor="middle" fill="#F2EBDD" font-family="Georgia, serif" font-size="38" letter-spacing="2">Rings & Necklaces</text>
-  <text x="600" y="655" text-anchor="middle" fill="#AAA49A" font-family="Arial, sans-serif" font-size="16" letter-spacing="3">SIGNATURE SILHOUETTES</text>
+  <circle cx="600" cy="395" r="128" fill="none" stroke="url(#gold)" stroke-width="2.2" opacity="0.85"/><circle cx="600" cy="395" r="96" fill="none" stroke="rgba(228,201,143,0.28)" stroke-width="1"/>
+  <text x="600" y="615" text-anchor="middle" fill="#F2EBDD" font-family="Georgia, serif" font-size="36" letter-spacing="2">Rings & Necklaces</text>
+  <text x="600" y="658" text-anchor="middle" fill="#AAA49A" font-family="Arial, sans-serif" font-size="14" letter-spacing="3.5">SIGNATURE SILHOUETTES</text>
 </svg>

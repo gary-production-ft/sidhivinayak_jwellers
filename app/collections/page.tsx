@@ -3,6 +3,7 @@ import Link from "next/link";
 import { COLLECTIONS } from "@/data/collections";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildCollectionEnquiryLink } from "@/lib/whatsapp";
+import { Reveal } from "@/components/animations/Reveal";
 
 export const metadata = buildPageMetadata({
   title: "Collections",
@@ -29,11 +30,9 @@ export default function CollectionsPage() {
       </div>
 
       <div className="mt-14 grid gap-8 md:grid-cols-2">
-        {COLLECTIONS.map((col) => (
-          <div
-            key={col.id}
-            className="flex flex-col overflow-hidden rounded-sm border border-white/10 bg-graphite/50"
-          >
+        {COLLECTIONS.map((col, idx) => (
+          <Reveal key={col.id} delay={Math.min(idx * 0.06, 0.24)}>
+            <div className="flex h-full flex-col overflow-hidden rounded-sm border border-white/10 bg-graphite/50 transition hover:-translate-y-0.5 hover:border-gold-antique/50">
             <Link
               href={`/collections/${col.slug}`}
               className="group relative aspect-[16/10] w-full overflow-hidden"
@@ -75,6 +74,7 @@ export default function CollectionsPage() {
               </div>
             </div>
           </div>
+          </Reveal>
         ))}
       </div>
     </div>

@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+  <img src="https://readme-typing-svg.demolab.com?font=Cormorant+Garamond&weight=600&size=36&duration=3000&pause=1200&color=E4C98F&center=true&vCenter=true&width=720&lines=Aathvinayak+Jewellers;Beyond+Jewellery.+Into+Legacy.;3D+Luxury+Showroom+%C2%B7+WhatsApp-First" alt="Aathvinayak Jewellers" />
 
-First, run the development server:
+  <p>
+    <img src="https://img.shields.io/badge/Next.js-16_App_Router-090A0C?style=for-the-badge&logo=next.js&logoColor=E4C98F" alt="Next.js" />
+    <img src="https://img.shields.io/badge/Three.js-React_Three_Fiber_v9-090A0C?style=for-the-badge&logo=three.js&logoColor=E4C98F" alt="Three.js" />
+    <img src="https://img.shields.io/badge/TypeScript-5-090A0C?style=for-the-badge&logo=typescript&logoColor=E4C98F" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-v4-090A0C?style=for-the-badge&logo=tailwind-css&logoColor=E4C98F" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/WhatsApp-Click--to--Chat-090A0C?style=for-the-badge&logo=whatsapp&logoColor=E4C98F" alt="WhatsApp" />
+  </p>
+
+  <p>
+    <em>A futuristic luxury jewellery digital showroom combining interactive 3D presentation, editorial storytelling, and WhatsApp-first concierge conversion.</em>
+  </p>
+
+</div>
+
+---
+
+## ✨ Key Highlights
+
+- **Cinematic 3D Hero (`JewelleryHeroScene`)** — Sculpted 18K/22K solitaire ring with multi-faceted brilliant-cut diamond, procedural studio softbox lighting (zero external HDRI fetch), frame-rate independent scroll choreography (`THREE.MathUtils.damp`), pointer tilt, and automatic off-screen pause.
+- **Interactive 360° Product Viewer (`JewelleryModelViewer`)** — On-demand rendering (`frameloop="demand"`), touch-friendly orbit rotation, pinch/scroll zoom, camera reset, and fullscreen mode.
+- **WhatsApp-First Conversion Engine** — Pre-filled Click-to-Chat (`wa.me`) links for general, collection, product-specific, and private showroom appointment enquiries.
+- **Luxury Design System** — Obsidian (`#090A0C`), Graphite (`#17191C`), Antique Gold (`#B99555`), Champagne (`#E4C98F`), and Warm Ivory (`#F2EBDD`) paired with `Cormorant Garamond` and `Manrope`.
+- **Performance & Accessibility** — Dynamic `ssr: false` 3D loading, `prefers-reduced-motion` support, responsive `next/image` `sizes`, and `44px+` touch targets.
+
+---
+
+## 🗺️ Route Architecture
+
+| Route | Purpose |
+| :--- | :--- |
+| `/` | Cinematic 3D hero, curated exhibitions, signature pieces, craftsmanship & showroom |
+| `/collections` | All jewellery collections |
+| `/collections/[slug]` | Collection detail & pieces |
+| `/jewellery/[slug]` | Interactive 3D product viewer, specifications & WhatsApp enquiry |
+| `/our-story` | Maison heritage & values |
+| `/craftsmanship` | Atelier & karigari storytelling |
+| `/showroom` | Physical showroom details, directions & appointment form |
+| `/contact` | Concierge contact & enquiry |
+| `/privacy` | Privacy policy |
+
+---
+
+## 🚀 Getting Started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment variables
+cp .env.example .env.local
+# Edit .env.local with your NEXT_PUBLIC_WHATSAPP_NUMBER and NEXT_PUBLIC_SITE_URL
+
+# 3. Run development server (accessible on LAN/mobile)
+npx next dev -H 0.0.0.0 -p 3000
+
+# 4. Production build
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔧 Asset & Client Configuration Guide
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Showroom & Contact Details**: Update `SHOWROOM_INFO` in `data/showroom/index.ts`.
+- **Collections & Products**: Update `COLLECTIONS` in `data/collections/index.ts` and `PRODUCTS` in `data/products/index.ts`.
+- **3D Models**: Replace `PrototypeRingMesh` in `components/3d/PrototypeRingMesh.tsx` with your compressed `.glb` model via `useGLTF`.
+- **Photography**: Replace placeholder images in `public/images/` with optimised `.webp` / `.avif` studio photographs.

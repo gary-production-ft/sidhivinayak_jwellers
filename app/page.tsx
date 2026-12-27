@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { HeroSection } from "@/components/hero/HeroSection";
+import { Reveal } from "@/components/animations/Reveal";
 import { getFeaturedCollections } from "@/data/collections";
 import { getFeaturedProducts } from "@/data/products";
 import { BRAND_CONFIG } from "@/data/brand";
@@ -18,7 +19,7 @@ export default function HomePage() {
 
       {/* 02 — Virtual Showroom: Curated Collections */}
       <section className="border-b border-white/10 bg-obsidian py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <Reveal className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-xs tracking-[0.28em] text-gold-champagne uppercase">
@@ -49,6 +50,7 @@ export default function HomePage() {
                     src={col.coverImage}
                     alt={col.name}
                     fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition duration-700 group-hover:scale-105"
                   />
                 </div>
@@ -66,12 +68,12 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* 03 — Featured Pieces */}
       <section className="border-b border-white/10 bg-graphite/40 py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <Reveal className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-xs tracking-[0.28em] text-gold-champagne uppercase">
@@ -99,6 +101,7 @@ export default function HomePage() {
                     src={product.imageGallery[0]}
                     alt={product.name}
                     fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition duration-700 group-hover:scale-105"
                   />
                 </div>
@@ -118,7 +121,7 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* 04 — Craftsmanship Storytelling */}
@@ -216,6 +219,7 @@ export default function HomePage() {
                 src={SHOWROOM_INFO.storePhotographs[0].src}
                 alt={SHOWROOM_INFO.storePhotographs[0].alt}
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>

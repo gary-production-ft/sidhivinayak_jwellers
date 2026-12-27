@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BRAND_CONFIG } from "@/data/brand";
 import { buildPageMetadata } from "@/lib/seo";
+import { Reveal } from "@/components/animations/Reveal";
 
 export const metadata = buildPageMetadata({
   title: "Our Story",
@@ -23,15 +24,17 @@ export default function OurStoryPage() {
       </p>
 
       <div className="mt-14 grid gap-6 md:grid-cols-3">
-        {BRAND_CONFIG.storyPillars.map((pillar) => (
-          <div key={pillar.title} className="showroom-glass rounded-sm p-7">
-            <h2 className="font-editorial text-2xl text-ivory">
-              {pillar.title}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-secondary">
-              {pillar.description}
-            </p>
-          </div>
+        {BRAND_CONFIG.storyPillars.map((pillar, idx) => (
+          <Reveal key={pillar.title} delay={idx * 0.06}>
+            <div className="showroom-glass h-full rounded-sm p-7 transition hover:-translate-y-0.5 hover:border-gold-antique/40">
+              <h2 className="font-editorial text-2xl text-ivory">
+                {pillar.title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-secondary">
+                {pillar.description}
+              </p>
+            </div>
+          </Reveal>
         ))}
       </div>
 

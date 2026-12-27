@@ -4,6 +4,7 @@ import { Suspense, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import {
   Environment,
+  Lightformer,
   OrbitControls,
   ContactShadows,
 } from "@react-three/drei";
@@ -56,16 +57,16 @@ export function JewelleryModelViewer({
       >
         <Canvas
           frameloop="demand"
-          dpr={[1, 2]}
+          dpr={[1, 1.5]}
           camera={{ position: [0, 0.7, 4.1], fov: 35 }}
-          gl={{ antialias: true }}
+          gl={{ antialias: true, powerPreference: "high-performance" }}
         >
           <color attach="background" args={["#090A0C"]} />
-          <ambientLight intensity={0.45} />
+          <ambientLight intensity={0.35} />
           <spotLight
             position={[4, 6, 4]}
             angle={0.38}
-            penumbra={0.8}
+            penumbra={0.85}
             intensity={2.4}
             color="#E4C98F"
           />
@@ -76,12 +77,37 @@ export function JewelleryModelViewer({
             intensity={1.2}
             color="#F2EBDD"
           />
-          <Environment preset="studio" />
+
+          <Environment resolution={256}>
+            <group rotation={[-Math.PI / 3, 0, 1]}>
+              <Lightformer
+                form="rect"
+                intensity={2.5}
+                color="#FFF5E1"
+                position={[0, 5, -2]}
+                scale={[8, 4, 1]}
+              />
+              <Lightformer
+                form="rect"
+                intensity={1.6}
+                color="#E4C98F"
+                position={[-5, 2, 2]}
+                scale={[6, 3, 1]}
+              />
+              <Lightformer
+                form="ring"
+                intensity={1.4}
+                color="#FFFFFF"
+                position={[4, 1, 3]}
+                scale={3}
+              />
+            </group>
+          </Environment>
 
           <PrototypeRingMesh autoRotate={false} />
 
           <ContactShadows
-            position={[0, -1.45, 0]}
+            position={[0, -1.55, 0]}
             opacity={0.5}
             scale={7}
             blur={2.2}
