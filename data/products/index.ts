@@ -27,7 +27,7 @@ export const PRODUCTS: Product[] = [
       { label: "Availability", value: "Made to Order / In-Showroom Viewing" },
     ],
     featured: true,
-    seoTitle: "Aurelia Solitaire Ring | Aathvinayak Jewellers",
+    seoTitle: "Aurelia Solitaire Ring | Sidhivinnayak Jwellers",
     seoDescription:
       "Explore the Aurelia Solitaire Ring in 3D and enquire directly on WhatsApp for showroom viewing.",
     isDemoContent: true,
@@ -53,7 +53,7 @@ export const PRODUCTS: Product[] = [
       { label: "Availability", value: "Showroom Consultation" },
     ],
     featured: true,
-    seoTitle: "Surya Architectural Collar | Aathvinayak Jewellers",
+    seoTitle: "Surya Architectural Collar | Sidhivinnayak Jwellers",
     seoDescription:
       "Discover the Surya Architectural Collar from our Gold Jewellery collection.",
     isDemoContent: true,
@@ -79,7 +79,7 @@ export const PRODUCTS: Product[] = [
       { label: "Availability", value: "By Private Appointment" },
     ],
     featured: true,
-    seoTitle: "Maharani Bridal Choker | Aathvinayak Jewellers",
+    seoTitle: "Maharani Bridal Choker | Sidhivinnayak Jwellers",
     seoDescription:
       "View the Maharani Bridal Choker and schedule a private bridal consultation.",
     isDemoContent: true,
@@ -105,7 +105,7 @@ export const PRODUCTS: Product[] = [
       { label: "Availability", value: "In-Showroom Viewing" },
     ],
     featured: true,
-    seoTitle: "Veda Pavé Band | Aathvinayak Jewellers",
+    seoTitle: "Veda Pavé Band | Sidhivinnayak Jwellers",
     seoDescription:
       "Explore the Veda Pavé Band in 3D and enquire on WhatsApp.",
     isDemoContent: true,
@@ -131,7 +131,7 @@ export const PRODUCTS: Product[] = [
       { label: "Availability", value: "Showroom Consultation" },
     ],
     featured: false,
-    seoTitle: "Kala Heritage Kada | Aathvinayak Jewellers",
+    seoTitle: "Kala Heritage Kada | Sidhivinnayak Jwellers",
     seoDescription:
       "Discover the Kala Heritage Kada from our Traditional Collections.",
     isDemoContent: true,

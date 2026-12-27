@@ -3,7 +3,7 @@ import { COLLECTIONS } from "@/data/collections";
 import { PRODUCTS } from "@/data/products";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://aathvinayakjewellers.example.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://sidhivinnayakjwellers.example.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

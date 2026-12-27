@@ -1,7 +1,7 @@
 import { SHOWROOM_INFO } from "@/data/showroom";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://aathvinayakjewellers.example.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://sidhivinnayakjwellers.example.com";
 
 export function getWhatsAppBaseUrl(): string {
   const raw =

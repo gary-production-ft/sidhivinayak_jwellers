@@ -8,7 +8,7 @@ import { AppointmentForm } from "@/components/forms/AppointmentForm";
 export const metadata = buildPageMetadata({
   title: "Physical Showroom",
   description:
-    "Visit the Aathvinayak Jewellers showroom, view business hours, get directions, or book a private appointment.",
+    "Visit the Sidhivinnayak Jwellers showroom, view business hours, get directions, or book a private appointment.",
   path: "/showroom",
 });
 

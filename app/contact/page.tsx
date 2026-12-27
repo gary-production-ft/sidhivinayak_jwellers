@@ -7,7 +7,7 @@ import { AppointmentForm } from "@/components/forms/AppointmentForm";
 export const metadata = buildPageMetadata({
   title: "Contact & Enquiry",
   description:
-    "Connect with Aathvinayak Jewellers via WhatsApp, phone, or schedule a private showroom appointment.",
+    "Connect with Sidhivinnayak Jwellers via WhatsApp, phone, or schedule a private showroom appointment.",
   path: "/contact",
 });
 

@@ -8,7 +8,7 @@ import { Reveal } from "@/components/animations/Reveal";
 export const metadata = buildPageMetadata({
   title: "Collections",
   description:
-    "Explore curated gold, diamond, bridal, and traditional jewellery collections at Aathvinayak Jewellers.",
+    "Explore curated gold, diamond, bridal, and traditional jewellery collections at Sidhivinnayak Jwellers.",
   path: "/collections",
 });
 

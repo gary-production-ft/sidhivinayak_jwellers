@@ -1,6 +1,6 @@
 export const BRAND_CONFIG = {
-  name: "Aathvinayak Jewellers",
-  shortName: "Aathvinayak",
+  name: "Sidhivinnayak Jwellers",
+  shortName: "Sidhivinnayak",
   tagline: "Beyond Jewellery. Into Legacy.",
   description:
     "A contemporary fine jewellery maison crafting heirloom gold, diamond, and bridal pieces for discerning patrons.",
