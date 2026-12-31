@@ -10,17 +10,19 @@ import {
 } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
-import { PrototypeRingMesh } from "../PrototypeRingMesh";
+import { GlbModelMesh } from "../GlbModelMesh";
 import { LoadingFallback } from "../LoadingFallback";
 
 interface JewelleryModelViewerProps {
   productName: string;
   fallbackImage: string;
+  glbModelUrl: string;
 }
 
 export function JewelleryModelViewer({
   productName,
   fallbackImage,
+  glbModelUrl,
 }: JewelleryModelViewerProps) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -104,7 +106,7 @@ export function JewelleryModelViewer({
             </group>
           </Environment>
 
-          <PrototypeRingMesh autoRotate={false} />
+          <GlbModelMesh url={glbModelUrl} />
 
           <ContactShadows
             position={[0, -1.55, 0]}

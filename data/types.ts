@@ -18,6 +18,15 @@ export interface Product {
   specifications: ProductSpecification[];
   /** Omit or leave undefined to display "Enquire for Price" */
   price?: string;
+  purity?: string;
+  grossWeight?: string;
+  netWeight?: string;
+  stoneDetails?: string;
+  hallmarkId?: string;
+  occasions?: string[];
+  communities?: string[];
+  makingChargePercent?: number;
+  stoneValue?: number;
   featured: boolean;
   whatsappEnquiryMessage?: string;
   seoTitle: string;

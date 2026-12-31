@@ -70,11 +70,19 @@ export default async function CollectionDetailPage({
       </div>
 
       {products.length === 0 ? (
-        <div className="py-16 text-center">
-          <p className="text-secondary">
-            Pieces for this collection are available for private viewing in our
-            showroom.
+        <div className="showroom-glass my-12 rounded-sm p-10 text-center">
+          <p className="text-base text-secondary">
+            Pieces for <span className="text-ivory">{collection.name}</span> are
+            available for private viewing in our showroom.
           </p>
+          <a
+            href={buildCollectionEnquiryLink(collection.name)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex h-12 items-center bg-gold-antique px-7 text-xs font-medium tracking-[0.2em] text-obsidian uppercase transition hover:bg-gold-champagne"
+          >
+            Enquire on WhatsApp
+          </a>
         </div>
       ) : (
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

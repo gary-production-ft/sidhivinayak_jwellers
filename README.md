@@ -69,3 +69,11 @@ npm run build
 - **Collections & Products**: Update `COLLECTIONS` in `data/collections/index.ts` and `PRODUCTS` in `data/products/index.ts`.
 - **3D Models**: Replace `PrototypeRingMesh` in `components/3d/PrototypeRingMesh.tsx` with your compressed `.glb` model via `useGLTF`.
 - **Photography**: Replace placeholder images in `public/images/` with optimised `.webp` / `.avif` studio photographs.
+
+### Adding a New Product & Photos
+1. Place product photos (`.webp` or `.avif`, e.g. `ring-001-front.webp`) inside `public/images/`.
+2. (Optional) If you have a compressed 3D model, place it in `public/models/` (e.g. `public/models/ring-001.glb`).
+3. Add a new entry to `PRODUCTS` in `data/products/index.ts`:
+   - Set `id`, `name`, `slug`, `category`, `collectionSlug`, `collectionName`, `shortDescription`, `detailedDescription`, and `imageGallery: ["/images/ring-001-front.webp"]`.
+   - Optionally include `purity`, `grossWeight`, `netWeight`, `stoneDetails`, `hallmarkId`, `occasions`, `communities`, and `glbModelUrl`.
+   - Omit `isDemoContent` (or set `isDemoContent: false`) so the product appears in production.

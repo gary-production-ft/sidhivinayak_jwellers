@@ -1,7 +1,5 @@
 import { SHOWROOM_INFO } from "@/data/showroom";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://sidhivinayakjwellers.example.com";
+import { SITE_URL } from "@/lib/config";
 
 export function getWhatsAppBaseUrl(): string {
   const raw =
@@ -58,6 +56,7 @@ export function buildProductEnquiryLink(params: {
 export interface AppointmentEnquiryPayload {
   customerName: string;
   mobileNumber: string;
+  visitType: "Store Visit" | "Video Call";
   preferredDate: string;
   preferredTime: string;
   category: string;
@@ -68,10 +67,11 @@ export function buildAppointmentEnquiryLink(
   payload: AppointmentEnquiryPayload
 ): string {
   const lines = [
-    `Hello! I would like to request a private showroom appointment at ${SHOWROOM_INFO.brandName}.`,
+    `Hello! I would like to request a ${payload.visitType.toLowerCase()} appointment at ${SHOWROOM_INFO.brandName}.`,
     "",
     `Name: ${payload.customerName}`,
     `Mobile: ${payload.mobileNumber}`,
+    `Visit Type: ${payload.visitType}`,
     `Preferred Date: ${payload.preferredDate}`,
     `Preferred Time: ${payload.preferredTime}`,
     `Jewellery Category: ${payload.category}`,
@@ -82,5 +82,21 @@ export function buildAppointmentEnquiryLink(
   }
 
   lines.push("", "Please confirm showroom availability.");
+  return buildWhatsAppLink(lines.join("\n"));
+}
+
+export function buildVisitListEnquiryLink(
+  items: { id: string; name: string; collectionName: string; slug: string }[]
+): string {
+  const lines = [
+    `Hello! I have saved ${items.length} piece(s) in my Store Visit List on ${SHOWROOM_INFO.brandName}:`,
+    "",
+    ...items.map(
+      (item, idx) =>
+        `${idx + 1}. ${item.name} (${item.id} · ${item.collectionName}) — ${SITE_URL}/jewellery/${item.slug}`
+    ),
+    "",
+    "I would like to enquire about these pieces and schedule a viewing.",
+  ];
   return buildWhatsAppLink(lines.join("\n"));
 }

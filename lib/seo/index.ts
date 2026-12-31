@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { SHOWROOM_INFO } from "@/data/showroom";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://sidhivinayakjwellers.example.com";
+import { SITE_URL } from "@/lib/config";
 
 export function buildPageMetadata(params: {
   title: string;

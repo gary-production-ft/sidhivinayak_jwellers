@@ -28,6 +28,12 @@ export default function PrivacyPage() {
           within WhatsApp.
         </p>
         <p>
+          If you use the Store Visit List, up to five saved pieces are stored
+          locally in your browser&apos;s localStorage on your device so you can
+          review or send them together on WhatsApp. This list is never uploaded
+          to a server.
+        </p>
+        <p>
           For questions regarding your personal information, please contact our
           showroom directly.
         </p>

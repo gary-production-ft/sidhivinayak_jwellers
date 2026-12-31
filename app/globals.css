@@ -12,7 +12,7 @@
   --color-muted: var(--text-muted);
 
   --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-manrope), var(--font-devanagari), system-ui, -apple-system, sans-serif;
 }
 
 html {

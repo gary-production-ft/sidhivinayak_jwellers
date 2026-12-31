@@ -138,24 +138,34 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
+
+export function getVisibleProducts(): Product[] {
+  return IS_PRODUCTION ? PRODUCTS.filter((p) => !p.isDemoContent) : PRODUCTS;
+}
+
 export function getProductBySlug(slug: string): Product | undefined {
-  return PRODUCTS.find((p) => p.slug === slug);
+  return getVisibleProducts().find((p) => p.slug === slug);
 }
 
 export function getProductsByCollection(collectionSlug: string): Product[] {
-  return PRODUCTS.filter((p) => p.collectionSlug === collectionSlug);
+  return getVisibleProducts().filter(
+    (p) => p.collectionSlug === collectionSlug
+  );
 }
 
 export function getFeaturedProducts(): Product[] {
-  return PRODUCTS.filter((p) => p.featured);
+  return getVisibleProducts().filter((p) => p.featured);
 }
 
 export function getRelatedProducts(product: Product, limit = 3): Product[] {
-  return PRODUCTS.filter(
-    (p) => p.slug !== product.slug && p.collectionSlug === product.collectionSlug
-  )
+  const visible = getVisibleProducts();
+  return visible
+    .filter(
+      (p) => p.slug !== product.slug && p.collectionSlug === product.collectionSlug
+    )
     .concat(
-      PRODUCTS.filter(
+      visible.filter(
         (p) =>
           p.slug !== product.slug && p.collectionSlug !== product.collectionSlug
       )

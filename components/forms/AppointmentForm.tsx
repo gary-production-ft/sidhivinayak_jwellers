@@ -1,14 +1,43 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useMemo, useState } from "react";
 import { COLLECTIONS } from "@/data/collections";
+import { SHOWROOM_INFO } from "@/data/showroom";
+import { getTodayIST } from "@/lib/pricing";
 import { buildAppointmentEnquiryLink } from "@/lib/whatsapp";
+import { TRANSLATIONS } from "@/lib/i18n";
+import { useLanguage } from "@/components/i18n/LanguageContext";
+
+function buildShowroomSlots(): string[] {
+  // Built from SHOWROOM_INFO.businessHours (9:30 AM – 8:30 PM)
+  const hoursText = SHOWROOM_INFO.businessHours[0]?.hours || "9:30 AM – 8:30 PM";
+  if (hoursText.includes("9:30 AM") && hoursText.includes("8:30 PM")) {
+    return [
+      "10:00 AM",
+      "11:30 AM",
+      "1:00 PM",
+      "3:00 PM",
+      "4:30 PM",
+      "6:00 PM",
+      "7:30 PM",
+    ];
+  }
+  return ["11:00 AM", "1:00 PM", "3:30 PM", "5:30 PM"];
+}
 
 export function AppointmentForm() {
+  const { locale } = useLanguage();
+  const t = TRANSLATIONS[locale].form;
+  const [todayIST] = useState(() =>
+    typeof window !== "undefined" ? getTodayIST() : ""
+  );
+  const timeSlots = useMemo(() => buildShowroomSlots(), []);
+
+  const [visitType, setVisitType] = useState<"Store Visit" | "Video Call">("Store Visit");
   const [customerName, setCustomerName] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
   const [preferredDate, setPreferredDate] = useState("");
-  const [preferredTime, setPreferredTime] = useState("11:30 AM");
+  const [preferredTime, setPreferredTime] = useState(timeSlots[0]);
   const [category, setCategory] = useState(COLLECTIONS[0]?.name || "Gold Jewellery");
   const [additionalMessage, setAdditionalMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -19,22 +48,25 @@ export function AppointmentForm() {
     setError(null);
 
     if (!customerName.trim()) {
-      setError("Please enter your name.");
+      setError(t.errName);
       return;
     }
-    const cleanPhone = mobileNumber.replace(/\D/g, "");
-    if (cleanPhone.length < 10) {
-      setError("Please enter a valid 10-digit mobile number.");
+
+    const stripped = mobileNumber.replace(/[\s-]/g, "");
+    if (!/^(?:\+91|91|0)?[6-9]\d{9}$/.test(stripped)) {
+      setError(t.errMobile);
       return;
     }
-    if (!preferredDate) {
-      setError("Please select a preferred date.");
+
+    if (!preferredDate || preferredDate < todayIST) {
+      setError(t.errDate);
       return;
     }
 
     const link = buildAppointmentEnquiryLink({
       customerName: customerName.trim(),
       mobileNumber: mobileNumber.trim(),
+      visitType,
       preferredDate,
       preferredTime,
       category,
@@ -52,13 +84,25 @@ export function AppointmentForm() {
       noValidate
     >
       <div>
-        <h3 className="font-editorial text-2xl text-ivory">
-          Schedule a Private Showroom Visit
-        </h3>
-        <p className="mt-1 text-sm text-secondary">
-          Prepare your appointment request below. Submitting opens WhatsApp with
-          your pre-filled details.
-        </p>
+        <h3 className="font-editorial text-2xl text-ivory">{t.title}</h3>
+        <p className="mt-1 text-sm text-secondary">{t.subtitle}</p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        {(["Store Visit", "Video Call"] as const).map((type) => (
+          <button
+            key={type}
+            type="button"
+            onClick={() => setVisitType(type)}
+            className={`h-11 rounded-sm border text-xs tracking-[0.18em] uppercase transition ${
+              visitType === type
+                ? "border-gold-champagne bg-gold-antique/15 text-gold-champagne"
+                : "border-white/15 text-secondary hover:text-ivory"
+            }`}
+          >
+            {type}
+          </button>
+        ))}
       </div>
 
       {error && (
@@ -75,9 +119,10 @@ export function AppointmentForm() {
           role="status"
           className="rounded-sm border border-gold-antique/40 bg-gold-antique/10 px-4 py-3 text-sm text-ivory"
         >
-          WhatsApp has been opened with your pre-filled appointment draft.{" "}
+          WhatsApp has been opened with your pre-filled {visitType.toLowerCase()}{" "}
+          request.{" "}
           <span className="text-gold-champagne">
-            Please press Send inside WhatsApp to complete your request.
+            Please press Send inside WhatsApp. The store will confirm your slot.
           </span>
         </div>
       )}
@@ -106,7 +151,7 @@ export function AppointmentForm() {
             htmlFor="appt-mobile"
             className="mb-1.5 block text-xs tracking-[0.18em] text-secondary uppercase"
           >
-            Mobile Number *
+            Indian Mobile Number *
           </label>
           <input
             id="appt-mobile"
@@ -114,7 +159,7 @@ export function AppointmentForm() {
             required
             value={mobileNumber}
             onChange={(e) => setMobileNumber(e.target.value)}
-            placeholder="+91 98765 43210"
+            placeholder="98765 43210"
             className="h-11 w-full rounded-sm border border-white/15 bg-obsidian px-3.5 text-sm text-ivory placeholder:text-muted focus:border-gold-champagne focus:outline-none"
           />
         </div>
@@ -129,6 +174,7 @@ export function AppointmentForm() {
           <input
             id="appt-date"
             type="date"
+            min={todayIST}
             required
             value={preferredDate}
             onChange={(e) => setPreferredDate(e.target.value)}
@@ -149,11 +195,9 @@ export function AppointmentForm() {
             onChange={(e) => setPreferredTime(e.target.value)}
             className="h-11 w-full rounded-sm border border-white/15 bg-obsidian px-3.5 text-sm text-ivory focus:border-gold-champagne focus:outline-none"
           >
-            <option>11:30 AM</option>
-            <option>1:00 PM</option>
-            <option>3:30 PM</option>
-            <option>5:30 PM</option>
-            <option>7:00 PM</option>
+            {timeSlots.map((slot) => (
+              <option key={slot}>{slot}</option>
+            ))}
           </select>
         </div>
       </div>
@@ -200,7 +244,7 @@ export function AppointmentForm() {
         type="submit"
         className="flex h-12 w-full items-center justify-center bg-gold-antique px-6 text-xs font-medium tracking-[0.22em] text-obsidian uppercase transition hover:bg-gold-champagne"
       >
-        Continue to WhatsApp Appointment
+        {t.submit} ({visitType})
       </button>
     </form>
   );

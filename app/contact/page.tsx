@@ -3,11 +3,11 @@ import { SHOWROOM_INFO } from "@/data/showroom";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildGeneralEnquiryLink } from "@/lib/whatsapp";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
+import { BRAND_CONFIG } from "@/data/brand";
 
 export const metadata = buildPageMetadata({
   title: "Contact & Enquiry",
-  description:
-    "Connect with Sidhivinayak Jwellers via WhatsApp, phone, or schedule a private showroom appointment.",
+  description: `Connect with ${BRAND_CONFIG.name} via WhatsApp, phone, or schedule a private showroom appointment.`,
   path: "/contact",
 });
 

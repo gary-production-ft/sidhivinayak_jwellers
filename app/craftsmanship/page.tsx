@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/animations/Reveal";
+import { BRAND_CONFIG } from "@/data/brand";
 
 export const metadata = buildPageMetadata({
   title: "Craftsmanship",
-  description:
-    "Explore the artistry, hand-finishing, and precision behind every creation at Sidhivinayak Jwellers.",
+  description: `Explore the artistry, hand-finishing, and precision behind every creation at ${BRAND_CONFIG.name}.`,
   path: "/craftsmanship",
 });
 

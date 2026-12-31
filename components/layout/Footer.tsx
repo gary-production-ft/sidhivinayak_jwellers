@@ -48,6 +48,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/our-promise" className="hover:text-ivory">
+                  Our Promise
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className="hover:text-ivory">
                   Privacy Policy
                 </Link>

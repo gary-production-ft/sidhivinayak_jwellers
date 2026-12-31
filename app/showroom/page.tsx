@@ -4,11 +4,11 @@ import { SHOWROOM_INFO } from "@/data/showroom";
 import { buildPageMetadata } from "@/lib/seo";
 import { buildGeneralEnquiryLink } from "@/lib/whatsapp";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
+import { BRAND_CONFIG } from "@/data/brand";
 
 export const metadata = buildPageMetadata({
   title: "Physical Showroom",
-  description:
-    "Visit the Sidhivinayak Jwellers showroom, view business hours, get directions, or book a private appointment.",
+  description: `Visit the ${BRAND_CONFIG.name} showroom, view business hours, get directions, or book a private appointment.`,
   path: "/showroom",
 });
 

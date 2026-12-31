@@ -1,15 +1,15 @@
 import type { MetadataRoute } from "next";
 import { COLLECTIONS } from "@/data/collections";
-import { PRODUCTS } from "@/data/products";
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://sidhivinayakjwellers.example.com";
+import { getVisibleProducts } from "@/data/products";
+import { SITE_URL } from "@/lib/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/collections",
+    "/shubh-aarambh",
     "/our-story",
+    "/our-promise",
     "/craftsmanship",
     "/showroom",
     "/contact",
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const productRoutes = PRODUCTS.map((p) => ({
+  const productRoutes = getVisibleProducts().map((p) => ({
     url: `${SITE_URL}/jewellery/${p.slug}`,
     lastModified: new Date(),
   }));
